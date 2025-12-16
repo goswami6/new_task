@@ -1,0 +1,134 @@
+/* ===============================
+   BASE
+================================ */
+
+.testimonial-swiper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-bottom: 64px; /* 🔥 pagination gap */
+}
+
+/* ===============================
+   CUSTOM NAVIGATION
+================================ */
+
+.testimonial-swiper .swiper-button-next,
+.testimonial-swiper .swiper-button-prev {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(43, 28, 92, 0.95);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) translateY(-50px); /* 🔥 optical center */
+  z-index: 30;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+
+  transition: all 0.35s ease;
+  color: transparent !important;
+}
+
+/* REMOVE DEFAULT ICON */
+.testimonial-swiper .swiper-button-next::after,
+.testimonial-swiper .swiper-button-prev::after {
+  display: none !important;
+}
+
+/* ===============================
+   CUSTOM ARROWS
+================================ */
+
+.testimonial-swiper .swiper-button-next::before,
+.testimonial-swiper .swiper-button-prev::before {
+  content: "";
+  display: block;
+  width: 25px;
+  height: 25px;
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* RIGHT */
+.testimonial-swiper .swiper-button-next::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E");
+  margin-left: 11px;
+}
+
+
+/* LEFT */
+.testimonial-swiper .swiper-button-prev::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E");
+  margin-left: 1px;
+}
+
+
+/* POSITION */
+.testimonial-swiper .swiper-button-prev {
+  left: 16px;
+}
+
+.testimonial-swiper .swiper-button-next {
+  right: 16px;
+}
+
+/* HOVER */
+.testimonial-swiper .swiper-button-next:hover,
+.testimonial-swiper .swiper-button-prev:hover {
+  background: #3a2a7d;
+  transform: translateY(-50%) translateY(6px) scale(1.12);
+}
+
+/* ===============================
+   CUSTOM PAGINATION
+================================ */
+
+.testimonial-swiper .swiper-pagination {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  z-index: 20;
+}
+
+/* DOT */
+.testimonial-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(43, 28, 92, 0.3);
+  opacity: 1;
+  margin: 0 6px !important;
+  transition: all 0.35s ease;
+}
+
+/* ACTIVE DOT */
+.testimonial-swiper .swiper-pagination-bullet-active {
+  width: 28px;
+  background: #2b1c5c;
+  box-shadow: 0 6px 18px rgba(43, 28, 92, 0.45);
+}
+
+/* ===============================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+  .testimonial-swiper .swiper-button-next,
+  .testimonial-swiper .swiper-button-prev {
+    display: none;
+  }
+}
